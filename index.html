@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病娇学姐：双向执念</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            background:#0f0a14;
+            color:#e8e6ed;
+            font-family:"微软雅黑","PingFang SC",sans-serif;
+            min-height:100vh;
+            background:linear-gradient(to bottom, #0b0710, #140d1b);
+        }
+        .container{
+            max-width:820px;
+            margin:0 auto;
+            padding:60px 25px;
+            display:none;
+        }
+        .container.active{
+            display:block;
+            animation:fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+        .title{
+            font-size:34px;
+            color:#d898c1;
+            margin-bottom:22px;
+            letter-spacing:1.5px;
+        }
+        .dialog{
+            font-size:20px;
+            line-height:2.1;
+            margin-bottom:50px;
+            color:#d4d0e0;
+        }
+        .choice{
+            display:block;
+            width:100%;
+            padding:18px 24px;
+            margin:14px 0;
+            background:#1b1426;
+            color:#f0e8f8;
+            border:2px solid #956388;
+            border-radius:10px;
+            font-size:18px;
+            text-align:left;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        .choice:hover{
+            background:#291d38;
+            border-color:#d898c1;
+            transform:translateX(6px);
+        }
+        .ending-box{
+            text-align:center;
+            padding:40px 20px;
+        }
+        .ending-title{
+            font-size:40px;
+            margin-bottom:30px;
+            color:#ff88cc;
+        }
+        .ending-desc{
+            font-size:22px;
+            line-height:2.4;
+            margin-bottom:50px;
+        }
+        .restart{
+            padding:16px 48px;
+            background:#251a33;
+            color:#fff;
+            border:2px solid #c87aad;
+            border-radius:10px;
+            font-size:19px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 开篇 -->
+<div class="container active" id="s0">
+    <div class="title">雨夜·图书馆顶楼</div>
+    <div class="dialog">
+        暴雨封死了出口，整栋图书馆只剩下你和那位传闻中清冷漂亮的学姐。
+        她一直对你格外关照，温柔、耐心、成绩优异。
+        可今晚，她看向你的眼神，温柔之下藏着化不开的偏执。
+        她轻轻锁上顶楼出口，慢慢走向你。
+    </div>
+    <button class="choice" onclick="go(1)">主动靠近，轻声询问【纯爱路线】</button>
+    <button class="choice" onclick="go(2)">下意识后退，保持距离【病娇路线】</button>
+</div>
+
+<!-- 纯爱分支 -->
+<div class="container" id="s1">
+    <div class="title">温柔靠近</div>
+    <div class="dialog">
+        你主动走近她，没有丝毫防备。
+        学姐明显愣了一下，紧绷的身体缓缓放松。
+        她眼底的疯狂一点点褪去，只剩下温柔与羞涩。
+        “你……不怕我吗？”她小声问。
+    </div>
+    <button class="choice" onclick="go(3)">“学姐很温柔，我为什么要怕？”</button>
+    <button class="choice" onclick="go(4)">“我只是担心雨太大，回不去。”</button>
+</div>
+
+<!-- 病娇分支 -->
+<div class="container" id="s2">
+    <div class="title">本能躲闪</div>
+    <div class="dialog">
+        你后退的动作，像一根针，刺破了她所有温柔伪装。
+        学姐脸上的笑容慢慢消失，眼神一点点变冷。
+        她快步上前，直接将你困在栏杆与她之间，无路可退。
+        “为什么躲我？”她声音发颤，却带着不容反抗的压迫。
+    </div>
+    <button class="choice" onclick="go(5)">慌张道歉，试图安抚【激化偏执】</button>
+    <button class="choice" onclick="go(6">强硬开口，要求她放手【彻底黑化】</button>
+</div>
+
+<!-- 纯爱剧情1 -->
+<div class="container" id="s3">
+    <div class="title">温柔心动</div>
+    <div class="dialog">
+        你的信任彻底击中了她心底最柔软的地方。
+        学姐眼眶微微发红，轻轻握住你的手。
+        “其实我……喜欢你很久了。
+        一直不敢说，怕吓到你，怕你讨厌我。”
+        晚风微凉，她的声音温柔得让人心动。
+    </div>
+    <button class="choice" onclick="go(7)">轻轻回握，接受心意</button>
+    <button class="choice" onclick="go(8)">温柔回应，愿意慢慢了解</button>
+</div>
+
+<!-- 纯爱剧情2 -->
+<div class="container" id="s4">
+    <div class="title">安心陪伴</div>
+    <div class="dialog">
+        你没有提感情，只是单纯担心天气。
+        学姐松了口气，露出真正轻松的笑容。
+        她拿出干净毛巾递给你，又递过热牛奶。
+        “别害怕，我陪着你，等雨停了一起走。”
+        没有压迫，没有偏执，只有最纯粹的温柔。
+    </div>
+    <button class="choice" onclick="go(8)">安静点头，安心陪伴</button>
+</div>
+
+<!-- 病娇剧情1 -->
+<div class="container" id="s5">
+    <div class="title">偏执升温</div>
+    <div class="dialog">
+        你的慌乱与道歉，让她更加确定你在害怕、在逃离。
+        她伸手扣住你的手腕，力道越来越紧。
+        眼底是破碎的疯狂与占有欲。
+        “既然你怕我，那我更不能放你走了……
+        我必须把你留在我身边，永远。”
+    </div>
+    <button class="choice" onclick="go(9)">彻底放弃挣扎，任由她掌控</button>
+</div>
+
+<!-- 病娇剧情2 -->
+<div class="container" id="s6">
+    <div class="title">强制爆发</div>
+    <div class="dialog">
+        你的反抗彻底点燃她压抑已久的疯狂。
+        学姐不再伪装，笑容病态又甜美。
+        “既然你不肯听话，那我只能用强制的方式。
+        自由？我不会给你。
+        你这辈子，只能属于我。”
+    </div>
+    <button class="choice" onclick="go(9)">无力反抗，坠入她的囚笼</button>
+</div>
+
+<!-- 纯爱和平结局 -->
+<div class="container" id="s8">
+    <div class="ending-box">
+        <div class="ending-title">【和平纯爱结局】雨夜心动</div>
+        <div class="ending-desc">
+            暴雨停歇，月光洒落。
+            你与学姐并肩走出图书馆，没有禁锢，没有偏执。
+            她尊重你的边界，守护你的温柔。
+            你们从陪伴开始，从心动起步。
+            未来很长，感情很慢，温暖而安稳。
+            <br><br>
+            没有强制，没有疯狂，只有双向奔赴的温柔和平。
+        </div>
+        <button class="restart" onclick="restart()">重新开始</button>
+    </div>
+</div>
+
+<!-- 强制爱结局 -->
+<div class="container" id="s9">
+    <div class="ending-box">
+        <div class="ending-title">【强制爱结局】终生囚宠</div>
+        <div class="ending-desc">
+            你彻底失去了逃离的机会。
+            学姐用最偏执的爱，将你牢牢锁在身边。
+            她不会伤害你，却会剥夺你所有自由。
+            你的世界里，只能有她一个人。
+            温柔是枷锁，喜欢是禁锢，占有是永恒。
+            <br><br>
+            从此，你是她私藏的宝贝，终生无法逃离的囚宠。
+        </div>
+        <button class="restart" onclick="restart()">重新开始</button>
+    </div>
+</div>
+
+<script>
+    function go(id){
+        document.querySelectorAll('.container').forEach(e => e.classList.remove('active'));
+        setTimeout(() => document.getElementById('s'+id).classList.add('active'), 100);
+    }
+    function restart(){
+        document.querySelectorAll('.container').forEach(e => e.classList.remove('active'));
+        document.getElementById('s0').classList.add('active');
+    }
+</script>
+</body>
+</html>
